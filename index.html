@@ -1,0 +1,375 @@
+<!-- Deploy by pushing this index.html to a GitHub repository and enabling GitHub Pages from the repository root. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond RAG: Context Engineering for Company-Brain Agents</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --text: #e6e8ec;
+      --muted: #9aa3ad;
+      --accent: #22d3ee;
+      --accent-dim: rgba(34, 211, 238, 0.15);
+      --border: rgba(230, 232, 236, 0.12);
+    }
+
+    .reveal {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .reveal .slides section {
+      text-align: left;
+      padding: 0 0.5em;
+    }
+
+    .reveal .slides section.title-slide {
+      text-align: center;
+    }
+
+    .reveal .slides section.title-slide h1 {
+      font-size: 2.4em;
+    }
+
+    .slide-kicker {
+      font-size: 0.42em;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75em;
+      font-weight: 500;
+    }
+
+    .reveal h1,
+    .reveal h2,
+    .reveal h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-transform: none;
+    }
+
+    .reveal h1 {
+      font-size: 2.2em;
+      line-height: 1.15;
+      margin-bottom: 0.35em;
+    }
+
+    .reveal h2 {
+      font-size: 1.35em;
+      line-height: 1.2;
+      margin-bottom: 0.6em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35em;
+    }
+
+    .reveal h3 {
+      font-size: 0.95em;
+      color: var(--accent);
+      margin: 0.8em 0 0.4em;
+      font-weight: 500;
+    }
+
+    .reveal p,
+    .reveal li {
+      line-height: 1.45;
+    }
+
+    .reveal ul {
+      margin-left: 0;
+    }
+
+    .reveal small,
+    .reveal .footer-note {
+      font-size: 0.45em;
+      color: var(--muted);
+      display: block;
+      margin-top: 1.5em;
+    }
+
+    .subtitle {
+      font-size: 0.55em;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.25em;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35em 0.25em;
+      margin: 0.8em 0 1em;
+      font-size: 0.42em;
+      line-height: 1.35;
+    }
+
+    .flow-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45em 0.55em;
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      color: var(--accent);
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .stack-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35em;
+      margin: 0.9em 0;
+      font-size: 0.44em;
+    }
+
+    .stack-row {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5em 1.2em;
+      min-width: 14em;
+      text-align: center;
+    }
+
+    .stack-connector {
+      color: var(--accent);
+      font-size: 1.1em;
+      line-height: 0.5;
+    }
+
+    .quote {
+      margin: 1em 0;
+      padding: 0.65em 0.85em;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-dim);
+      font-size: 0.5em;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .insight {
+      margin-top: 0.9em;
+      padding: 0.65em 0.85em;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.48em;
+    }
+
+    .insight strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .reveal .controls {
+      color: var(--accent);
+    }
+
+    .reveal .progress span {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="title-slide">
+        <h1>Beyond RAG</h1>
+        <p class="subtitle">Context Engineering for <span class="accent">Company-Brain Agents</span></p>
+        <p class="footer-note">Practical lessons from building domain-specific AI systems</p>
+        <aside class="notes">
+          <p>Introduce this as an experience-sharing talk about what happens after the first successful RAG prototype.</p>
+        </aside>
+      </section>
+
+      <section>
+        <h2>The first version usually looks like this</h2>
+        <div class="flow">
+          <span class="flow-box">Documents</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box">Chunks</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box">Embeddings</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box">Vector DB</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box">Retrieved context</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-box">LLM answer</span>
+        </div>
+        <ul>
+          <li>Fast to prototype</li>
+          <li>Impressive in demos</li>
+          <li>Useful for semantic recall</li>
+          <li>Often the starting point</li>
+        </ul>
+        <aside class="notes">
+          <p>Clarify that RAG is useful. The problem is not RAG itself. The problem is assuming retrieval alone solves organizational knowledge.</p>
+        </aside>
+      </section>
+
+      <section>
+        <h2>Why naive RAG breaks in production</h2>
+        <ul>
+          <li>Retrieval ambiguity</li>
+          <li>Stale or conflicting knowledge</li>
+          <li>Semantic similarity is not task relevance</li>
+          <li>Chunking destroys context</li>
+          <li>No workflow awareness</li>
+          <li>Difficult to evaluate correctness</li>
+        </ul>
+        <p class="quote">Relevant-looking context is not the same as correct context.</p>
+        <aside class="notes">
+          <p>Mention practical debugging pain and trust issues.</p>
+        </aside>
+      </section>
+
+      <section>
+        <h2>Composite case: architectural compliance assistant</h2>
+        <p style="font-size:0.5em;color:var(--muted);margin-bottom:0.6em;">A domain-specific assistant for architectural and building-code compliance.</p>
+        <h3>User asks</h3>
+        <p style="font-size:0.52em;">Does this design satisfy the relevant constraints?</p>
+        <h3>System requirements</h3>
+        <ul style="font-size:0.48em;">
+          <li>Regulations</li>
+          <li>Project metadata</li>
+          <li>Design constraints</li>
+          <li>Jurisdiction-specific rules</li>
+          <li>Traceable evidence</li>
+        </ul>
+        <p class="insight"><strong>Lesson:</strong> Compliance AI is structured reasoning over rules and evidence, not generic Q&amp;A.</p>
+        <aside class="notes">
+          <p>This is anonymized. Focus on lessons learned, not implementation details.</p>
+        </aside>
+      </section>
+
+      <section>
+        <h2>From RAG to agentic workflows</h2>
+        <ul style="font-size:0.48em;">
+          <li>Retrieval becomes one tool among many</li>
+          <li>Agents can:
+            <ul>
+              <li>Plan</li>
+              <li>Retrieve iteratively</li>
+              <li>Call APIs</li>
+              <li>Use MCP-compatible tools</li>
+              <li>Validate intermediate outputs</li>
+              <li>Delegate subtasks</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="quote">The agent should not just answer. It should execute a workflow.</p>
+        <div class="stack-diagram">
+          <div class="stack-row">User query</div>
+          <div class="stack-connector">↓</div>
+          <div class="stack-row">Supervisor agent</div>
+          <div class="stack-connector">↓</div>
+          <div class="stack-row">Specialist agents</div>
+          <div class="stack-connector">↓</div>
+          <div class="stack-row">Tools / APIs / retrieval</div>
+          <div class="stack-connector">↓</div>
+          <div class="stack-row">Answer + citations</div>
+        </div>
+        <aside class="notes">
+          <p>Mention orchestration and tool usage becoming more important than prompt tricks.</p>
+        </aside>
+      </section>
+
+      <section>
+        <h2>Composite case: agentic e-commerce analytics</h2>
+        <p style="font-size:0.5em;color:var(--muted);margin-bottom:0.5em;">A large-scale analytics platform where users ask questions about market share, pricing, trends, and brand performance.</p>
+        <h3>Architecture</h3>
+        <ul style="font-size:0.48em;">
+          <li>Supervisor agent routes questions</li>
+          <li>Specialist agents analyze subproblems</li>
+          <li>MCP tools access backend systems</li>
+          <li>Synthesis agent produces final answer with citations</li>
+        </ul>
+        <aside class="notes">
+          <p>Mention that modern systems increasingly resemble orchestrated workflows instead of single prompts.</p>
+        </aside>
+      </section>
+
+      <section>
+        <p class="slide-kicker">Evals become infrastructure</p>
+        <h2>Reliability becomes the real problem</h2>
+        <ul style="font-size:0.48em;">
+          <li>Benchmark questions run continuously</li>
+          <li>Ground-truth answers are maintained</li>
+          <li>Systems check:
+            <ul>
+              <li>Numerical correctness</li>
+              <li>Citation correctness</li>
+              <li>Backend grounding</li>
+              <li>Reasoning consistency</li>
+            </ul>
+          </li>
+          <li>LLM-as-a-judge complements deterministic checks</li>
+        </ul>
+        <div class="insight"><strong>Insight:</strong> The challenge shifts from generating answers to measuring reliability.</div>
+        <aside class="notes">
+          <p>Mention that eval infrastructure and observability became almost as important as the agents themselves.</p>
+        </aside>
+      </section>
+
+      <section>
+        <h2>What context engineering really means</h2>
+        <p style="font-size:0.52em;margin-bottom:0.5em;"><span class="accent">Context engineering</span> is deciding what information should enter the model context at each step.</p>
+        <h3>Include</h3>
+        <ul style="font-size:0.48em;">
+          <li>Retrieved documents</li>
+          <li>Tool outputs</li>
+          <li>User intent</li>
+          <li>Workflow state</li>
+          <li>Memory</li>
+          <li>Constraints</li>
+          <li>Evidence and citations</li>
+        </ul>
+        <p class="insight"><strong>Distinction:</strong> Not all state belongs in the prompt. Not all memory belongs in vector search.</p>
+        <aside class="notes">
+          <p>Mention orchestration layers, memory layers, and runtime state briefly.</p>
+        </aside>
+      </section>
+
+      <section>
+        <h2>The architecture moves outside the model</h2>
+        <ul>
+          <li>The LLM is only one component</li>
+          <li>Orchestration matters</li>
+          <li>Tools matter</li>
+          <li>Evals matter</li>
+          <li>State management matters</li>
+          <li>Context engineering becomes the core challenge</li>
+        </ul>
+        <p class="quote">The hard part is no longer making the model answer. The hard part is making the answer trustworthy.</p>
+        <p class="footer-note">RAG was the beginning.</p>
+      </section>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      transition: "fade",
+      plugins: [RevealNotes]
+    });
+  </script>
+</body>
+</html>
